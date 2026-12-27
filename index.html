@@ -408,8 +408,8 @@
     <!-- TAB 3: KHO ĐỀ ÔN TẬP CHẤM THANG ĐIỂM 10 -->
     <section id="tab-exam" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
-        <h2 style="font-size:19px; font-weight:800; color:var(--primary-dark);">📝 Kho Đề Ôn Tập Tiếng Anh 2 Global Success HK1 (Unit 1–8)</h2>
-        <p style="font-size:13px; color:var(--muted);">Chấm theo <b>thang điểm 10</b>, giải thích rõ bằng tiếng Việt + đọc chuẩn tiếng Anh, dạy riêng & ôn 6 câu mới ngay cho từng Unit!</p>
+        <h2 style="font-size:19px; font-weight:800; color:var(--primary-dark);">📝 Kho Đề Ôn Tập Tiếng Anh 2 Global Success HK1 (18+ Bộ Đề & Tạo Đề Không Giới Hạn)</h2>
+        <p style="font-size:13px; color:var(--muted);">Chấm theo <b>thang điểm 10</b>, giải thích rõ bằng tiếng Việt + đọc chuẩn tiếng Anh, bấm <b>🎲 Tạo Đề Mới</b> để đổi câu hỏi hoặc <b>➕ Thêm Đề Mới</b> để lưu thêm đề mới không giới hạn!</p>
 
         <div class="exam-grid-btns" id="examPickerGrid"></div>
 
@@ -428,6 +428,7 @@
             <button class="btn btn-success" onclick="gradeExam()">✅ Nộp Cả Bài & Chấm Điểm</button>
             <button class="btn btn-warning" id="btnRetryWrong" style="display:none;" onclick="startRetryWrongOnly()">🔁 Làm Lại Các Câu Sai</button>
             <button class="btn btn-primary" id="btnRegenExam" onclick="regenerateCurrentExam()">🎲 Tạo Đề Mới</button>
+            <button class="btn btn-warning" onclick="addNewExtraExam()" style="background:#7c3aed; color:#fff;">➕ Thêm Đề Mới (20 câu)</button>
             <button class="btn btn-outline btn-sm" onclick="resetCurrentExam()">🔄 Làm lại từ đầu</button>
           </div>
         </div>
@@ -1023,6 +1024,14 @@
     const EXAMS = {
       comp1: { short: '🏆 Đề Tổng Hợp HK1 — Số 1 (20 câu)', desc: 'Đủ 8 Unit: Nghe, Phonics, Từ vựng, Mẫu câu, Nối từ', title: 'Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số 1 (20 câu)', blueprint: COMP_UNITS_20, questions: [] },
       comp2: { short: '🏆 Đề Tổng Hợp HK1 — Số 2 (20 câu)', desc: 'Đề tổng hợp chuẩn HK1 (20 câu — 35 phút)', title: 'Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số 2 (20 câu)', blueprint: COMP_UNITS_20.slice().reverse(), questions: [] },
+      comp3: { short: '🏆 Đề Tổng Hợp HK1 — Số 3 (20 câu)', desc: 'Tăng cường Nghe & Đọc hiểu Unit 1–8', title: 'Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số 3 (20 câu)', blueprint: ['u2','u4','u6','u8','u1','u3','u5','u7','u1','u2','u3','u4','u5','u6','u7','u8','u1','u4','u6','u8'], questions: [] },
+      comp4: { short: '🏆 Đề Tổng Hợp HK1 — Số 4 (20 câu)', desc: 'Luyện Phonics (P, K, S, R, Q, X, J, V) & Từ vựng', title: 'Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số 4 (20 câu)', blueprint: ['u3','u1','u5','u7','u2','u4','u6','u8','u3','u5','u7','u1','u2','u6','u8','u4','u2','u5','u7','u3'], questions: [] },
+      comp5: { short: '🏆 Đề Tổng Hợp HK1 — Số 5 (20 câu)', desc: 'Trọng tâm mẫu câu giao tiếp SGK Global Success', title: 'Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số 5 (20 câu)', blueprint: ['u4','u5','u6','u7','u8','u1','u2','u3','u4','u5','u6','u7','u8','u1','u2','u3','u5','u6','u7','u8'], questions: [] },
+      comp6: { short: '🏆 Đề Tổng Hợp HK1 — Số 6 (20 câu)', desc: 'Đề ôn tập thi cuối học kì 1 — Bộ số 6', title: 'Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số 6 (20 câu)', blueprint: ['u8','u7','u6','u5','u4','u3','u2','u1','u2','u4','u6','u8','u1','u3','u5','u7','u1','u3','u6','u8'], questions: [] },
+      comp7: { short: '🏆 Đề Tổng Hợp HK1 — Số 7 (20 câu)', desc: 'Luyện kỹ điền chữ cái thiếu & nối từ', title: 'Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số 7 (20 câu)', blueprint: ['u5','u6','u7','u8','u1','u2','u3','u4','u1','u3','u5','u7','u2','u4','u6','u8','u2','u4','u7','u8'], questions: [] },
+      comp8: { short: '🏆 Đề Tổng Hợp HK1 — Số 8 (20 câu)', desc: 'Đề tổng hợp chuẩn HK1 — Bộ số 8', title: 'Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số 8 (20 câu)', blueprint: ['u6','u2','u7','u3','u8','u4','u1','u5','u6','u2','u7','u3','u8','u4','u1','u5','u1','u2','u6','u7'], questions: [] },
+      comp9: { short: '🏆 Đề Tổng Hợp HK1 — Số 9 (20 câu)', desc: 'Ôn chắc cả 8 chủ đề trước khi thi HK1', title: 'Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số 9 (20 câu)', blueprint: ['u7','u8','u1','u2','u3','u4','u5','u6','u7','u8','u1','u2','u3','u4','u5','u6','u3','u4','u7','u8'], questions: [] },
+      comp10: { short: '🏆 Đề Tổng Hợp HK1 — Số 10 (20 câu)', desc: 'Đề tổng hợp nâng cao đủ 6 dạng bài HK1', title: 'Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số 10 (20 câu)', blueprint: ['u1','u8','u2','u7','u3','u6','u4','u5','u1','u8','u2','u7','u3','u6','u4','u5','u2','u5','u6','u8'], questions: [] },
       u1: { short: '🎂 Ôn Unit 1 (12 câu)', desc: 'At my birthday party — Âm P p', title: 'Đề Ôn Tập Unit 1: At my birthday party (12 câu)', blueprint: Array(12).fill('u1'), questions: [] },
       u2: { short: '🪁 Ôn Unit 2 (12 câu)', desc: 'In the backyard — Âm K k', title: 'Đề Ôn Tập Unit 2: In the backyard (12 câu)', blueprint: Array(12).fill('u2'), questions: [] },
       u3: { short: '⛵ Ôn Unit 3 (12 câu)', desc: 'At the seaside — Âm S s', title: 'Đề Ôn Tập Unit 3: At the seaside (12 câu)', blueprint: Array(12).fill('u3'), questions: [] },
@@ -1040,6 +1049,7 @@
     const HIST_KEY = 'en2_gs_hist_v1';
     const MIST_KEY = 'en2_gs_mist_v1';
     const PIN_KEY = 'en2_gs_pin_v1';
+    const EXTRA_KEY = 'en2_gs_extra_exams_v1';
 
     let currentExamKey = 'comp1', userAnswers = {}, gradedState = {}, retryWrongMode = false;
     let matchPickState = {}, currentAttemptRecorded = false, currentReviewUnits = [], pendingModalUnits = [], activeTeachUnitId = 'u1';
@@ -1047,6 +1057,53 @@
 
     function getLS(k, def) { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? def; } catch (e) { return def; } }
     function setLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+    function loadSavedExtraExams() {
+      const list = getLS(EXTRA_KEY, []);
+      if (!Array.isArray(list)) return;
+      list.forEach(item => {
+        if (!item || !item.key) return;
+        EXAMS[item.key] = {
+          short: item.short,
+          desc: item.desc,
+          title: item.title,
+          blueprint: Array.isArray(item.blueprint) ? item.blueprint : COMP_UNITS_20,
+          isExtra: true,
+          questions: Array.isArray(item.questions) ? item.questions : []
+        };
+      });
+    }
+    function addNewExtraExam() {
+      const list = getLS(EXTRA_KEY, []);
+      const nextNum = 11 + list.length;
+      const key = 'extra_' + Date.now();
+      const bp = shuffleArr(COMP_UNITS_20.slice());
+      const qs = generateExamFromUnits(bp, key);
+      const item = {
+        key,
+        short: `✨ Đề Tổng Hợp — Số ${nextNum} (20 câu)`,
+        desc: `Tạo mới lúc ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} — Đủ 8 Unit HK1`,
+        title: `Đề Thi Thử Tiếng Anh 2 HK1 — Tổng Hợp Số ${nextNum} (20 câu)`,
+        blueprint: bp,
+        questions: qs
+      };
+      list.push(item);
+      setLS(EXTRA_KEY, list);
+      EXAMS[key] = { short: item.short, desc: item.desc, title: item.title, blueprint: bp, isExtra: true, questions: qs };
+      buildExamPicker();
+      loadExam(key);
+      renderPrintSheet();
+    }
+    function deleteExtraExam(key, ev) {
+      if (ev) ev.stopPropagation();
+      if (!confirm('Xóa đề tự tạo này khỏi danh sách trên máy?')) return;
+      const list = getLS(EXTRA_KEY, []).filter(x => x.key !== key);
+      setLS(EXTRA_KEY, list);
+      delete EXAMS[key];
+      buildExamPicker();
+      if (currentExamKey === key) loadExam('comp1');
+      renderPrintSheet();
+    }
 
     function formatClockSec(sec) { const m = Math.floor(Math.max(0, sec)/60), s = Math.max(0, sec)%60; return `${m<10?'0'+m:m}:${s<10?'0'+s:s}`; }
     function updateTimerDisplay() { const el = document.getElementById('timerDisplay'); if (el) el.textContent = formatClockSec(timerSeconds); }
@@ -1128,7 +1185,11 @@
         b.id = 'pick_' + k;
         const bv = best[k];
         const bHtml = bv !== undefined ? `<div class="exam-best-badge${bv === 10 ? ' perfect' : ''}">${bv === 10 ? '🏆' : '📊'} Cao nhất: ${formatScore10(bv)}/10</div>` : '';
-        b.innerHTML = `<strong>${ex.short}</strong><span>${ex.desc}</span>${bHtml}`;
+        const delHtml = ex.isExtra
+          ? `<span onclick="deleteExtraExam('${k}', event)" title="Xóa đề tự tạo" style="position:absolute; top:6px; right:8px; font-size:12px; color:#dc2626; font-weight:900; padding:0 4px;">✕</span>`
+          : '';
+        if (ex.isExtra) b.style.position = 'relative';
+        b.innerHTML = `${delHtml}<strong>${ex.short}</strong><span>${ex.desc}</span>${bHtml}`;
         b.onclick = () => loadExam(k);
         grid.appendChild(b);
 
@@ -1136,6 +1197,12 @@
         opt.value = k; opt.textContent = ex.short;
         printSel.appendChild(opt);
       });
+      const addBtn = document.createElement('button');
+      addBtn.className = 'exam-pick';
+      addBtn.style.cssText = 'border:2px dashed #7c3aed; background:#f5f3ff; color:#5b21b6;';
+      addBtn.innerHTML = `<strong>➕ Tạo Thêm Đề Mới (20 câu)</strong><span>Sinh thêm Đề mới & lưu trên máy này</span>`;
+      addBtn.onclick = () => addNewExtraExam();
+      grid.appendChild(addBtn);
       const csOpt = document.createElement('option');
       csOpt.value = 'vocab_sheet'; csOpt.textContent = '📚 Bảng Tổng Hợp Từ Vựng & Mẫu Câu HK1 (Unit 1–8)';
       printSel.appendChild(csOpt);
@@ -1168,6 +1235,10 @@
       }
       const ex = EXAMS[currentExamKey];
       ex.questions = generateExamFromUnits(ex.blueprint || COMP_UNITS_20, currentExamKey + '_' + Date.now());
+      if (ex.isExtra) {
+        const list = getLS(EXTRA_KEY, []).map(x => x.key === currentExamKey ? { ...x, questions: ex.questions } : x);
+        setLS(EXTRA_KEY, list);
+      }
       loadExam(currentExamKey);
       renderPrintSheet();
     }
@@ -1594,6 +1665,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       initUnitsTab();
       setLabMode('listen');
+      loadSavedExtraExams();
       buildExamPicker();
       loadExam('comp1');
       updateMistakeBadge();
